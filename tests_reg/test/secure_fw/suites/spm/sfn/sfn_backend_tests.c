@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -92,4 +92,22 @@ void tfm_sfn_test_1008(struct test_result_t *ret)
     }
 
     ret->val = TEST_PASSED;
+}
+
+void tfm_sfn_test_1009(struct test_result_t *ret)
+{
+    psa_handle_t handle = psa_connect(SFN_TEST_CONNECTION_BASED_SID,
+                                       SFN_TEST_CONNECTION_BASED_VERSION);
+
+    if (!PSA_HANDLE_IS_VALID(handle)) {
+        TEST_FAIL("Connection to service failed");
+        return;
+    }
+    empty_iovec_test(handle, ret);
+    psa_close(handle);
+}
+
+void tfm_sfn_test_1010(struct test_result_t *ret)
+{
+    empty_iovec_test(SFN_TEST_STATELESS_HANDLE, ret);
 }

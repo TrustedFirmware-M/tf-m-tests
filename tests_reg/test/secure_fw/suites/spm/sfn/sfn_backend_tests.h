@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -57,3 +57,9 @@ void tfm_sfn_test_1007(struct test_result_t *ret);
  * \brief Test the connection to be refused.
  */
 void tfm_sfn_test_1008(struct test_result_t *ret);
+
+/** \brief Check empty vectors on a reused connection. */
+void tfm_sfn_test_1009(struct test_result_t *ret);
+
+/** \brief Check empty vectors on a stateless service. */
+void tfm_sfn_test_1010(struct test_result_t *ret);

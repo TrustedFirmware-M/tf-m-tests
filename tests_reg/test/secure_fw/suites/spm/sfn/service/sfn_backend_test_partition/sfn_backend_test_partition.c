@@ -28,6 +28,12 @@ psa_status_t sfn_test_stateless_sfn(const psa_msg_t* msg)
     case CLIENT_API_TEST_TYPE_REQUEST_SRV:
         status = client_api_test_rot_srv(msg);
         break;
+    case CLIENT_API_TEST_TYPE_IOVEC:
+    case CLIENT_API_TEST_TYPE_EMPTY_IN:
+    case CLIENT_API_TEST_TYPE_EMPTY_OUT:
+    case CLIENT_API_TEST_TYPE_EMPTY_BOTH:
+        status = client_api_test_iovec_srv(msg);
+        break;
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
     case INVEC_MAP_AND_UNMAP:
         status = test_service_mmiovec_invec(msg);
@@ -59,6 +65,12 @@ psa_status_t sfn_test_connection_based_sfn(const psa_msg_t* msg)
         break;
     case CLIENT_API_TEST_TYPE_REQUEST_SRV:
         status = client_api_test_rot_srv(msg);
+        break;
+    case CLIENT_API_TEST_TYPE_IOVEC:
+    case CLIENT_API_TEST_TYPE_EMPTY_IN:
+    case CLIENT_API_TEST_TYPE_EMPTY_OUT:
+    case CLIENT_API_TEST_TYPE_EMPTY_BOTH:
+        status = client_api_test_iovec_srv(msg);
         break;
     default:
         /* Invalid message type */

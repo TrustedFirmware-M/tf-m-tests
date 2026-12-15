@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -31,6 +31,10 @@ static struct test_t sfn_backend_ns_tests[] = {
 #endif
     {&tfm_sfn_test_1008, "TFM_NS_SFN_TEST_1008",
      "Request to a refused connection"},
+    {&tfm_sfn_test_1009, "TFM_NS_SFN_TEST_1009",
+     "Empty vectors on a reused connection"},
+    {&tfm_sfn_test_1010, "TFM_NS_SFN_TEST_1010",
+     "Empty vectors on a stateless service"},
 };
 
 void register_testsuite_ns_sfn_interface(struct test_suite_t *p_test_suite)

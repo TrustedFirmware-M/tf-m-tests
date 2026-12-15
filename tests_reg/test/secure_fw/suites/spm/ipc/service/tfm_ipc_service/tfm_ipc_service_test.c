@@ -61,6 +61,12 @@ static void ipc_service_basic(void)
     case CLIENT_API_TEST_TYPE_REQUEST_SRV:
         psa_reply(msg.handle, client_api_test_rot_srv(&msg));
         break;
+    case CLIENT_API_TEST_TYPE_IOVEC:
+    case CLIENT_API_TEST_TYPE_EMPTY_IN:
+    case CLIENT_API_TEST_TYPE_EMPTY_OUT:
+    case CLIENT_API_TEST_TYPE_EMPTY_BOTH:
+        psa_reply(msg.handle, client_api_test_iovec_srv(&msg));
+        break;
     default:
         psa_reply(msg.handle, PSA_ERROR_NOT_SUPPORTED);
         break;
@@ -222,6 +228,12 @@ static void ipc_service_stateless_rot(void)
     switch (msg.type) {
     case CLIENT_API_TEST_TYPE_REQUEST_SRV:
         status = client_api_test_rot_srv(&msg);
+        break;
+    case CLIENT_API_TEST_TYPE_IOVEC:
+    case CLIENT_API_TEST_TYPE_EMPTY_IN:
+    case CLIENT_API_TEST_TYPE_EMPTY_OUT:
+    case CLIENT_API_TEST_TYPE_EMPTY_BOTH:
+        status = client_api_test_iovec_srv(&msg);
         break;
     default:
         /* Invalid message type */

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -34,6 +34,9 @@ void psa_version_test(uint32_t sid, struct test_result_t *ret);
  */
 void request_rot_service_test(psa_handle_t handle,
                               struct test_result_t *ret);
+
+/* Reuse a handle across populated, omitted and zero-length vector requests. */
+void empty_iovec_test(psa_handle_t handle, struct test_result_t *ret);
 
 #ifdef __cplusplus
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -17,5 +17,8 @@
  * And then write some data to client.
  */
 psa_status_t client_api_test_rot_srv(const psa_msg_t *msg);
+
+/* Exercise read, skip and write on populated, empty and omitted vectors. */
+psa_status_t client_api_test_iovec_srv(const psa_msg_t *msg);
 
 #endif /* __CLIENT_API_TEST_SERVICE_H__ */

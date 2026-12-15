@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -34,6 +34,8 @@ static void tfm_ipc_test_1011(struct test_result_t *ret);
 #endif
 
 static void tfm_ipc_test_1012(struct test_result_t *ret);
+static void tfm_ipc_test_1022(struct test_result_t *ret);
+static void tfm_ipc_test_1023(struct test_result_t *ret);
 
 static struct test_t ipc_veneers_tests[] = {
     {&tfm_ipc_test_1001, "TFM_S_IPC_TEST_1001",
@@ -62,6 +64,10 @@ static struct test_t ipc_veneers_tests[] = {
 #endif
     {&tfm_ipc_test_1012, "TFM_S_IPC_TEST_1012",
      "Request stateless service"},
+    {&tfm_ipc_test_1022, "TFM_S_IPC_TEST_1022",
+     "Empty vectors on a reused connection"},
+    {&tfm_ipc_test_1023, "TFM_S_IPC_TEST_1023",
+     "Empty vectors on a stateless service"},
 };
 
 void register_testsuite_s_ipc_interface(struct test_suite_t *p_test_suite)
@@ -111,6 +117,24 @@ static void tfm_ipc_test_1004(struct test_result_t *ret)
     request_rot_service_test(handle, ret);
 
     psa_close(handle);
+}
+
+static void tfm_ipc_test_1022(struct test_result_t *ret)
+{
+    psa_handle_t handle = psa_connect(IPC_SERVICE_TEST_BASIC_SID,
+                                       IPC_SERVICE_TEST_BASIC_VERSION);
+
+    if (!PSA_HANDLE_IS_VALID(handle)) {
+        TEST_FAIL("Connection to service failed");
+        return;
+    }
+    empty_iovec_test(handle, ret);
+    psa_close(handle);
+}
+
+static void tfm_ipc_test_1023(struct test_result_t *ret)
+{
+    empty_iovec_test(IPC_SERVICE_TEST_STATELESS_ROT_HANDLE, ret);
 }
 
 /**

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -17,6 +17,10 @@ extern "C" {
 
 /* Test service types */
 #define CLIENT_API_TEST_TYPE_REQUEST_SRV    (0x1000)
+#define CLIENT_API_TEST_TYPE_IOVEC          (0x1001)
+#define CLIENT_API_TEST_TYPE_EMPTY_IN       (0x1002)
+#define CLIENT_API_TEST_TYPE_EMPTY_OUT      (0x1003)
+#define CLIENT_API_TEST_TYPE_EMPTY_BOTH     (0x1004)
 
 /* Test data */
 #define CLIENT_API_TEST_INPUT_DATA     0xDEADBEEF

@@ -31,6 +31,10 @@ static struct test_t sfn_backend_s_tests[] = {
 #endif
     {&tfm_sfn_test_1008, "TFM_S_SFN_TEST_1008",
      "Request to a refused connection"},
+    {&tfm_sfn_test_1009, "TFM_S_SFN_TEST_1009",
+     "Empty vectors on a reused connection"},
+    {&tfm_sfn_test_1010, "TFM_S_SFN_TEST_1010",
+     "Empty vectors on a stateless service"},
 };
 
 void register_testsuite_s_sfn_interface(struct test_suite_t *p_test_suite)
