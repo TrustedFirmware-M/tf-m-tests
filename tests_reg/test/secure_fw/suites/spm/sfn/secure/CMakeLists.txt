@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2021-2026, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -36,6 +36,6 @@ target_link_libraries(tfm_test_suite_sfn_s
 )
 
 target_link_libraries(tfm_s_tests
-    INTERFACE
+    PRIVATE
         tfm_test_suite_sfn_s
 )

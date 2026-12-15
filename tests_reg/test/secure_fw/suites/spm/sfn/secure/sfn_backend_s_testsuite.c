@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -29,7 +29,7 @@ static struct test_t sfn_backend_s_tests[] = {
     {&tfm_sfn_test_1007, "TFM_S_SFN_TEST_1007",
      "Mapping output vectors and not unmapping them"},
 #endif
-    {&tfm_sfn_test_1008, "TFM_NS_SFN_TEST_1008",
+    {&tfm_sfn_test_1008, "TFM_S_SFN_TEST_1008",
      "Request to a refused connection"},
 };
 
